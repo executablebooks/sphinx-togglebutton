@@ -8,9 +8,15 @@ let toggleChevron = `
 <polyline points="9 6 15 12 9 18" />
 </svg>`;
 
+var togglebuttonLog = (...args) => {
+  if (typeof togglebuttonDebug !== "undefined" && togglebuttonDebug) {
+    console.log(...args);
+  }
+};
+
 var initToggleItems = () => {
   var itemsToToggle = document.querySelectorAll(togglebuttonSelector);
-  console.log(
+  togglebuttonLog(
     `[togglebutton]: Adding toggle buttons to ${itemsToToggle.length} items`
   );
   // Add the button to each admonition and hook up a callback to toggle visibility
@@ -163,7 +169,7 @@ var toggleClickHandler = (click) => {
     // We've clicked the button itself and so don't need to do anything
     button = click.target;
   } else {
-    console.log(`[togglebutton]: Couldn't find button for ${click.target}`);
+    togglebuttonLog(`[togglebutton]: Couldn't find button for ${click.target}`);
   }
   target = document.getElementById(button.dataset["button"]);
   toggleHidden(target);
@@ -234,7 +240,7 @@ if (toggleOpenOnPrint == "true") {
     document
       .querySelectorAll(".admonition.toggle.toggle-hidden")
       .forEach((el) => {
-        console.log(el);
+        togglebuttonLog(el);
         el.querySelector("button.toggle-button").click();
         el.dataset["toggle_after_print"] = "true";
       });

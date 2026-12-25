@@ -56,6 +56,11 @@ button.toggle-button {
     border: none;
     outline: none;
 
+    /* Keep the hint and icon inside the title's line box and use its color. */
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+
     /* Positioning just inside the admonition title */
     position: absolute;
     right: 0.5em;
@@ -79,6 +84,12 @@ button.toggle-button {
     height: 1.5em;
     width: 1.5em;
     stroke: currentColor;  /* So that we inherit the color of other text */
+}
+
+/* Keep the admonition icon within compact title bars (e.g. RTD theme). */
+button.toggle-button .tb-icon {
+    height: 1.25em;
+    width: 1.25em;
 }
 
 /* The icon should point right when closed, down when open. */
